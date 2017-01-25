@@ -1,0 +1,11 @@
+- Home
+- V1
+    - Errors
+    - Tokens
+    - Users
+    - Groups
+    - Devices
+    - Data
+    - Staff
+        - Users
+        - Devices
