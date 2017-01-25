@@ -79,7 +79,7 @@ r1 = session.post(server % '/tokens')
 token = r1.json()['token']
 login_data['token'] = token
 
-r2.post(server % '/users/login', json=login_data)
+r2 = session.post(server % '/users/login', json=login_data)
 print r2.json()
 ```
 
@@ -157,6 +157,8 @@ print r3.json()
 ## Resetting a password
 *This describes an action that is under development and may not work at this time.*
 
+### Example
+
 ## Logging out
 To log out via the API, send a POST request to `/api/users/logout`.
 
@@ -165,4 +167,23 @@ The response to this request if no errors occur will be:
 {
 	"result": "success"
 }
+```
+
+### Example
+```python
+import requests
+
+session = requests.Session()
+server = 'http://sensly.io/v1%s'
+login_data = {'email': 'bill@example.com'
+              'password': 'password'}
+
+r1 = session.post(server % '/tokens')
+token = r1.json()['token']
+login_data['token'] = token
+
+session.post(server % '/users/login', json=login_data)
+
+r2 = session.post(server % '/users/logout')
+print r2.json()
 ```
