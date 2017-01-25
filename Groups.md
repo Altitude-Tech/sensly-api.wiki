@@ -25,6 +25,22 @@ The response to this request if no errors occur will be:
 
 ### Example
 ```python
+import requests
+
+session = requests.Session()
+server = 'http://sensly.io/v1%s'
+login_data = {'email': 'bill@example.com',
+              'password': 'password'}
+group_data = {'name': 'My Group Name'}
+
+r1 = session.post(server % '/tokens')
+token = r1.json()['token']
+login_data['token'] = token
+
+session.post(server % '/users/login', json=login_data)
+
+r2 = session.post(server % '/groups', json=group_data)
+print r2.json()
 ```
 
 ## Adding users to a group
