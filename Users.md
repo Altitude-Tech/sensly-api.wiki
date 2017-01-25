@@ -160,7 +160,7 @@ print r3.json()
 ### Example
 
 ## Logging out
-To log out via the API, send a POST request to `/api/users/logout`.
+To log out via the API, send a POST request to `/v1/users/logout`.
 
 The response to this request if no errors occur will be:
 ```json
