@@ -1,11 +1,10 @@
-- Home
-- V1
-    - Errors
-    - Tokens
-    - Users
-    - Groups
-    - Devices
-    - Data
-    - Staff
-        - Users
-        - Devices
+- [Home](/Altitude-Tech/sensly-api/wiki)
+- [Errors](/Altitude-Tech/sensly-api/wiki/Errors)
+- [Tokens](/Altitude-Tech/sensly-api/wiki/Tokens)
+- [Users](/Altitude-Tech/sensly-api/wiki/Users)
+- [Groups](/Altitude-Tech/sensly-api/wiki/Groups)
+- [Devices](/Altitude-Tech/sensly-api/wiki/Devices)
+- [Data](/Altitude-Tech/sensly-api/wiki/Data)
+- Staff
+    - [Users](/Altitude-Tech/sensly-api/wiki/Staff/Users)
+    - [Devices](/Altitude-Tech/sensly-api/wiki/Staff/Devices)
