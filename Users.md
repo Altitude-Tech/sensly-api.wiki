@@ -1,5 +1,20 @@
 The users API is for managing a user's account and its associated details.
 
+__Contents__
+- [Creating a new account](#creating-a-new-account)
+    - [Example](#example)
+- [Logging in](#logging-in)
+    - [Example](#example-1)
+- [Retrieving user details](#retrieving-user-details)
+    - [Example](#example-2)
+- [Updating user details](#updating-user-details)
+    - [Example](#example-3)
+- [Resetting a password](#resetting-a-password)
+    - [Example](#example-4)
+- [Logging out](#logging-out)
+    - [Example](#example-5)
+
+
 ## Creating a new account
 To create an account, send the following to `/v1/users` with a POST request:
 ```json
@@ -98,11 +113,11 @@ print r2.json()
 ```
 
 ## Updating user details
-To update a user's details, send the following to `/api/users` as a PUT request. This requires a user to be logged in.
+To update a user's details, send the following to `/v1/users` as a PUT request. This requires a user to be logged in.
 ```json
 {
 	"name": "$new_name",
-	"$token": "$token"
+	"token": "$token"
 }
 ```
 
@@ -113,6 +128,30 @@ The response to this request if no errors occur will be:
 {
 	"name": "$new_name"
 }
+```
+
+### Example
+```python
+import requests
+
+session = requests.Session()
+server = 'http://sensly.io/v1%s'
+login_data = {'email': 'bill@example.com'
+              'password': 'password'}
+update_data = {'name': 'Bob'}
+
+r1 = session.post(server % '/tokens')
+token = r1.json()['token']
+login_data['token'] = token
+
+session.post(server % '/users/login', json=login_data)
+
+r2 = session.post(server % '/tokens')
+token = r2.json()['token']
+update_data['token'] = token
+
+r3 = session.put(server % '/users', json=update_data)
+print r3.json()
 ```
 
 ## Resetting a password
