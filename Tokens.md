@@ -12,3 +12,12 @@ POST /v1/tokens
 	"token": "$token"
 }
 ```
+## Example
+```python
+import requests
+
+server = 'http://sensly.io/v1%s'
+resp = requests.post(server % '/tokens')
+
+print resp.json()
+```
