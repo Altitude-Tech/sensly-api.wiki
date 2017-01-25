@@ -60,6 +60,22 @@ The response to this request if no errors occur will be:
 
 ### Example
 ```python
+import requests
+
+session = requests.Session()
+server = 'http://sensly.io/v1%s'
+login_data = {'email': 'bill@example.com',
+              'password': 'password'}
+user_data = {'email': 'ben@example.com'}
+
+r1 = session.post(server % '/tokens')
+token = r1.json()['token']
+login_data['token'] = token
+
+session.post(server % '/users/login', json=login_data)
+
+r2 = session.post(server % '/groups/add_user', json=user_data)
+print r2.json()
 ```
 ## Getting data about a group
 To get data about a group, send a GET request to `/v1/groups`. Only members of the group may access the group's data.
@@ -84,4 +100,19 @@ The response to this request if no errors occur will be:
 
 ### Example
 ```python
+import requests
+
+session = requests.Session()
+server = 'http://sensly.io/v1%s'
+login_data = {'email': 'bill@example.com',
+              'password': 'password'}
+
+r1 = session.post(server % '/tokens')
+token = r1.json()['token']
+login_data['token'] = token
+
+session.post(server % '/users/login', json=login_data)
+
+r2 = session.get(server % '/groups')
+print r2.json()
 ```
