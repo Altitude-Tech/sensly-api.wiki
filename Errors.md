@@ -1,4 +1,3 @@
-## Errors
 If an error occurs as a result of a request or generating a response, an error response will be returned in the following format:
 ```json
 {
