@@ -7,4 +7,4 @@
 - [Data](/Altitude-Tech/sensly-api/wiki/Data)
 - Staff
     - [Users](/Altitude-Tech/sensly-api/wiki/Users-(Staff))
-    - [Devices](/Altitude-Tech/sensly-api/wiki/Users-(Devices))
+    - [Devices](/Altitude-Tech/sensly-api/wiki/Devices-(Staff))
