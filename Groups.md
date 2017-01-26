@@ -12,7 +12,8 @@ To create a group, a user must be logged in and not already member of an existin
 To create a group via the API, send the following to `/v1/groups` as a POST request:
 ```json
 {
-	"name": "$group_name"
+    "name": "$group_name",
+    "token": "$token"
 }
 ```
 
@@ -39,15 +40,20 @@ login_data['token'] = token
 
 session.post(server % '/users/login', json=login_data)
 
-r2 = session.post(server % '/groups', json=group_data)
-print r2.json()
+r2 = requests.post(server % '/tokens')
+token = r2.json()['token']
+group_data['token'] = token
+
+r3 = session.post(server % '/groups', json=group_data)
+print r3.json()
 ```
 
 ## Adding users to a group
 To add a user to the group, send the following to `/v1/groups/add_user` as a POST request. Only a logged in group admin may add users to a group. The user being added to the group cannot be a member of an existing group.
 ```json
 {
-	"email": "$user_to_add"
+    "email": "$user_to_add",
+    "token": "$token"
 }
 ```
 
@@ -74,8 +80,12 @@ login_data['token'] = token
 
 session.post(server % '/users/login', json=login_data)
 
-r2 = session.post(server % '/groups/add_user', json=user_data)
-print r2.json()
+r2 = requests.post(server % '/tokens')
+token = r2.json()['token']
+user_data['token'] = token
+
+r3 = session.post(server % '/groups/add_user', json=user_data)
+print r3.json()
 ```
 ## Getting data about a group
 To get data about a group, send a GET request to `/v1/groups`. Only members of the group may access the group's data.
