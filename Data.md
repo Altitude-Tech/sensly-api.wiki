@@ -1,3 +1,9 @@
+__Contents__
+- Creating new data
+    - Example
+- Retrieving data
+    - Example
+
 ## Creating new data
 This should only ever be executed by the device itself and thus requires the credentials of the device, i.e. its identity and token, rather than any particular user.
 
@@ -67,10 +73,34 @@ r1 = requests.post(server % '/data', json=create_data)
 print r1.json()
 ```
 
-
 ## Retrieving data
+To access data associated with a particular device, a user must be a member of the group it is associated with.
 
+To get the data for a specific device, send a GET request to `/v1/data/:identity`, where `identity` is the identity of the device. A list of devices associated with a group can be found via the Groups API.
+
+The response to this request if no errors occur will be:
+```json
+/* TODO */
+```
 
 ### Example
 ```python
+import requests
+
+session = requests.Session()
+server = 'http://sensly.io/v1%s'
+login_data = {'email': 'bill@example.com'
+              'password': 'password'}
+
+r1 = session.post(server % '/tokens')
+token = r1.json()['token']
+login_data['token'] = token
+
+session.post(server % '/users/login', json=login_data)
+
+r1 = session.get(server % '/groups')
+identity = r1.json()['devices'][0]['identity']
+
+r2 = session.get(server % '/data/' + identity)
+print r2.json()
 ```
