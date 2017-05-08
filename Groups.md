@@ -104,7 +104,8 @@ The response to this request if no errors occur will be:
 			"name": "$group_member_name",
 			"email": "$group_member_email"
 		}
-	]
+	],
+        "devices": []
 }
 ```
 
