@@ -1,8 +1,8 @@
 __Contents__
-- Creating new data
-    - Example
-- Retrieving data
-    - Example
+- [Creating new data](#creating-new-data)
+    - [Example](#example)
+- [Retrieving data](#retrieving-data)
+    - [Example](#example-1)
 
 ## Creating new data
 This should only ever be executed by the device itself and thus requires the credentials of the device, i.e. its identity and token, rather than any particular user.
