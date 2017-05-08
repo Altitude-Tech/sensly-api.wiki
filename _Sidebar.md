@@ -8,3 +8,4 @@
 - Staff
     - [Users](/Altitude-Tech/sensly-api/wiki/Users-(Staff))
     - [Devices](/Altitude-Tech/sensly-api/wiki/Devices-(Staff))
+- [Sensly](/Altitude-Tech/sensly-api/wiki/Sensly)
