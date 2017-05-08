@@ -34,4 +34,9 @@ sensor = PMSensor.new(adc)
 
 # output the particulate matter density detected
 puts sensor.pm_density.round(4)
+
+# for convenience, the pm sensor also supports the gases method
+sensor.gases.each do |gas|
+   puts "#{gas[:name]} - #{gas[:ppm].round(4)}"
+end
 ```
